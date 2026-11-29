@@ -25,3 +25,4 @@ dist-ssr
 
 # Google Calendar
 Backend/Credentials/
+Backend/Credentials/*.json

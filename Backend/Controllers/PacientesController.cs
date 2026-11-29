@@ -1,5 +1,5 @@
-using Backend.models.dtos;
-using Backend.services;
+using Backend.models.dtos.Pacientes;
+using Backend.services.Pacientes;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Backend.Controllers
@@ -16,7 +16,7 @@ namespace Backend.Controllers
             _service = service;
         }
 
-        [HttpGet("/Pacientes")]
+        [HttpGet("/ObtenerPacientes")]
         public async Task<IActionResult> GetAll(
             [FromQuery] string? busqueda)
         {
@@ -26,7 +26,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
-        [HttpGet("/PacientePorId")]
+        [HttpGet("/ObtenerPacientePorId")]
         public async Task<IActionResult> GetById(
             int id)
         {
@@ -41,14 +41,14 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
-        [HttpPost]
+        [HttpPost("/CrearPaciente")]
         public async Task<IActionResult> Create(
             [FromBody] CreatePacienteDto dto)
         {
             var result =
                 await _service.Create(dto);
 
-            return Ok(new { success = result });
+            return Ok(new { result.Success, result.InnerException});
         }
 
         [HttpPost("/ObtenerOCrearPaciente")]
@@ -61,7 +61,7 @@ namespace Backend.Controllers
             return Ok(new { success = result });
         }
 
-        [HttpPut("/ActualizarPacientes")]
+        [HttpPut("/ActualizarPaciente")]
         public async Task<IActionResult> Update(
             [FromBody] UpdatePacienteDto dto)
         {
@@ -71,7 +71,7 @@ namespace Backend.Controllers
             return Ok(new { success = result });
         }
 
-        [HttpDelete("/DeleteCustomer")]
+        [HttpDelete("/EliminarPaciente")]
         public async Task<IActionResult> Delete(
             int id)
         {

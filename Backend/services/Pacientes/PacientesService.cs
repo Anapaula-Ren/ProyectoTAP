@@ -1,25 +1,25 @@
 using Backend.dapper;
 using Backend.models;
-using Backend.models.dtos;
-using Backend.Repository;
+using Backend.models.dtos.Pacientes;
+using Backend.Repository.Pacientes;
 
-namespace Backend.services
+namespace Backend.services.Pacientes
 {
     public class PacientesService : IPacientesService
     {
-        private readonly IPacientesRepository _repository;
+        private readonly IPacientesRepository _pacientesRepository;
 
         public PacientesService(
-            IPacientesRepository repository)
+            IPacientesRepository pacientesRepository)
         {
-            _repository = repository;
+            _pacientesRepository = pacientesRepository;
         }
 
         public async Task<IReadOnlyList<Paciente>> GetAll(
             string? busqueda)
         {
             DapperResponse response =
-                await _repository.GetAll(busqueda);
+                await _pacientesRepository.GetAll(busqueda);
 
             if (!response.Success)
             {
@@ -34,7 +34,7 @@ namespace Backend.services
         public async Task<Paciente?> GetById(int id)
         {
             DapperResponse response =
-                await _repository.GetById(id);
+                await _pacientesRepository.GetById(id);
 
             if (!response.Success)
             {
@@ -44,39 +44,28 @@ namespace Backend.services
             return response.Result as Paciente;
         }
 
-        public async Task<bool> Create(
+        public async Task<DapperResponse> Create(
             CreatePacienteDto dto)
         {
-            DapperResponse response =
-                await _repository.Create(dto);
-
-            return response.Success;
+            return await _pacientesRepository.Create(dto);
         }
 
-        public async Task<bool> ObtenerOCrear(
+        public async Task<DapperResponse> ObtenerOCrear(
             CreatePacienteDto dto)
         {
-            DapperResponse response =
-                await _repository.ObtenerOCrear(dto);
-
-            return response.Success;
+            return await _pacientesRepository.ObtenerOCrear(dto);
         }
 
-        public async Task<bool> Update(
+        public async Task<DapperResponse> Update(
             UpdatePacienteDto dto)
         {
-            DapperResponse response =
-                await _repository.Update(dto);
-
-            return response.Success;
+            return await _pacientesRepository.Update(dto);
         }
 
-        public async Task<bool> Delete(int id)
+        public async Task<DapperResponse> Delete(
+            int id)
         {
-            DapperResponse response =
-                await _repository.Delete(id);
-
-            return response.Success;
+            return await _pacientesRepository.Delete(id);
         }
     }
 }

@@ -5,29 +5,20 @@ namespace Backend.models
 {
     public class Cita
     {
-        [Key]
         public int Id { get; set; }
 
-        [Required]
         public int PsicologaId { get; set; }
 
-        [Required]
         public int PacienteId { get; set; }
 
-        [Required]
         public DateOnly FechaCita { get; set; }
 
-        [Required]
         public TimeSpan HoraInicio { get; set; }
 
-        [Required]
         public TimeSpan HoraFin { get; set; }
 
-        [Required]
-        [MaxLength(20)]
-        public string Estado { get; set; } = "Pendiente";
+        public string Estado { get; set; } = string.Empty;
 
-        [MaxLength(300)]
         public string? MotivoConsulta { get; set; }
 
         public string? NotasPsicologa { get; set; }
@@ -36,11 +27,14 @@ namespace Backend.models
 
         public DateTime ActualizadoEn { get; set; }
 
-        // Navegación
-        [ForeignKey(nameof(PsicologaId))]
-        public Psicologa Psicologa { get; set; } = null!;
+        public string? PsicologaNombre { get; set; }
 
-        [ForeignKey(nameof(PacienteId))]
-        public Paciente Paciente { get; set; } = null!;
+        public string? PsicologaEspecialidad { get; set; }
+
+        public string? PacienteNombre { get; set; }
+
+        public string? PacienteTelefono { get; set; }
+
+        public string? PacienteEmail { get; set; }
     }
 }

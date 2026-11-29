@@ -147,8 +147,23 @@ namespace Backend.dapper
                 using IDbConnection connection =
                     _dapperContext.CreateConnection(connectionId);
 
+                string sql;
+
+                if (parameters != null && parameters.ParameterNames.Any())
+                {
+                    var parameterList = string.Join(
+                        ",",
+                        parameters.ParameterNames.Select(x => $"@{x}"));
+
+                    sql = $"CALL {procedure}({parameterList})";
+                }
+                else
+                {
+                    sql = $"CALL {procedure}()";
+                }
+
                 await connection.ExecuteAsync(
-                    $"CALL {procedure}",
+                    sql,
                     parameters);
 
                 return new DapperResponse
@@ -161,7 +176,7 @@ namespace Backend.dapper
                 return new DapperResponse
                 {
                     Success = false,
-                    InnerException = ex.Message
+                    InnerException = ex.ToString()
                 };
             }
         }

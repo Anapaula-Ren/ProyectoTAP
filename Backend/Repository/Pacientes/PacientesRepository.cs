@@ -1,9 +1,10 @@
+using System.Data;
 using Backend.dapper;
 using Backend.models;
-using Backend.models.dtos;
+using Backend.models.dtos.Pacientes;
 using Dapper;
 
-namespace Backend.Repository
+namespace Backend.Repository.Pacientes
 {
     public class PacientesRepository : IPacientesRepository
     {
@@ -49,6 +50,11 @@ namespace Backend.Repository
             parametros.Add("p_nombre_completo", dto.NombreCompleto);
             parametros.Add("p_telefono", dto.Telefono);
             parametros.Add("p_email", dto.Email);
+
+            parametros.Add(
+            "p_id",
+            dbType: DbType.Int32,
+            direction: ParameterDirection.InputOutput);
 
             return await _dapperService.ExecuteProcedureAsync<Paciente>(
                 "public.usp_pacientes_create",

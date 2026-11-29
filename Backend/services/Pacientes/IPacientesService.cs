@@ -1,13 +1,14 @@
 using Backend.dapper;
-using Backend.models.dtos;
+using Backend.models;
+using Backend.models.dtos.Pacientes;
 
-namespace Backend.Repository
+namespace Backend.services.Pacientes
 {
-    public interface IPacientesRepository
+    public interface IPacientesService
     {
-        Task<DapperResponse> GetAll(string? busqueda);
+        Task<IReadOnlyList<Paciente>> GetAll(string? busqueda);
 
-        Task<DapperResponse> GetById(int id);
+        Task<Paciente?> GetById(int id);
 
         Task<DapperResponse> Create(CreatePacienteDto dto);
 

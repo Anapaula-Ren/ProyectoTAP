@@ -177,6 +177,7 @@ nav a.activo {
 .form-group input[type="tel"],
 .form-group input[type="number"],
 .form-group input[type="date"],
+.form-group input[type="email"], /* <-- ¡AGREGA ESTA LÍNEA! */
 .form-group select {
     width: 100%;
     padding: 0.8rem;
@@ -185,6 +186,8 @@ nav a.activo {
     background-color: var(--input-bg);
     color: var(--text-color);
     font-size: 1rem;
+    font-family: inherit; /* <-- Para que use la letra Roboto */
+    box-sizing: border-box; /* <-- ¡VITAL! Para que no se desborde del contenedor */
 }
 
 .form-group input[type="date"]:read-only {

@@ -1,6 +1,7 @@
 using Backend.models.dtos.Citas;
 using Backend.services.Citas;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Backend.Controllers
 {
@@ -15,6 +16,7 @@ namespace Backend.Controllers
             _citasService = citasService;
         }
 
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerCitas")]
         public async Task<IActionResult> GetAll(
             [FromQuery] int? psicologaId,
@@ -31,6 +33,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerCitaPorId")]
         public async Task<IActionResult> GetById(
             int id)
@@ -41,6 +44,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPost("/CrearCita")]
         public async Task<IActionResult> Create(
             CreateCitaDto dto)
@@ -48,9 +52,10 @@ namespace Backend.Controllers
             var result =
                 await _citasService.Create(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPut("/ActualizarCita")]
         public async Task<IActionResult> Update(
             UpdateCitaDto dto)
@@ -58,9 +63,10 @@ namespace Backend.Controllers
             var result =
                 await _citasService.Update(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPatch("/ActualizarEstadoCita")]
         public async Task<IActionResult> UpdateEstado(
             UpdateEstadoCitaDto dto)
@@ -68,9 +74,10 @@ namespace Backend.Controllers
             var result =
                 await _citasService.UpdateEstado(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpDelete("/EliminarCita")]
         public async Task<IActionResult> Delete(
             int id)
@@ -78,7 +85,7 @@ namespace Backend.Controllers
             var result =
                 await _citasService.Delete(id);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

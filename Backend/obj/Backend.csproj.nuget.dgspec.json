@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj": {}
+    "C:\\Users\\anapa\\OneDrive\\Documents\\7mo semestre\\TopicosProg\\proyecto_final\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj": {
+    "C:\\Users\\anapa\\OneDrive\\Documents\\7mo semestre\\TopicosProg\\proyecto_final\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj",
+        "projectUniqueName": "C:\\Users\\anapa\\OneDrive\\Documents\\7mo semestre\\TopicosProg\\proyecto_final\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj",
         "projectName": "Backend",
-        "projectPath": "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj",
-        "packagesPath": "C:\\Users\\derek\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\obj\\",
+        "projectPath": "C:\\Users\\anapa\\OneDrive\\Documents\\7mo semestre\\TopicosProg\\proyecto_final\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj",
+        "packagesPath": "C:\\Users\\anapa\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\anapa\\OneDrive\\Documents\\7mo semestre\\TopicosProg\\proyecto_final\\ProyectoFinal_AgendaParaCitas\\Backend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\derek\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\anapa\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -26,6 +26,7 @@
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -40,15 +41,24 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "Dapper": {
               "target": "Package",
               "version": "[2.1.100, )"
+            },
+            "Google.Apis.Auth": {
+              "target": "Package",
+              "version": "[1.78.0, )"
+            },
+            "Google.Apis.Calendar.v3": {
+              "target": "Package",
+              "version": "[1.78.0.4320, )"
             },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
@@ -82,7 +92,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

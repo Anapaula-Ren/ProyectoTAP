@@ -23,13 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# .NET
-bin/
-obj/
-*.dll
-*.exe
-*.pdb
+# Google Calendar
+Backend/Credentials/
+Backend/Credentials/*.json
 
-# Node / React
-node_modules/
-dist/
+# .NET
+**/bin/
+**/obj/

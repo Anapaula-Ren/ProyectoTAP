@@ -9,6 +9,8 @@
       "Backend/1.0.0": {
         "dependencies": {
           "Dapper": "2.1.100",
+          "Google.Apis.Auth": "1.78.0",
+          "Google.Apis.Calendar.v3": "1.78.0.4320",
           "Microsoft.AspNetCore.OpenApi": "10.0.2",
           "Npgsql": "11.0.0",
           "Swashbuckle.AspNetCore.SwaggerUI": "11.0.1"
@@ -22,6 +24,53 @@
           "lib/net10.0/Dapper.dll": {
             "assemblyVersion": "2.0.0.0",
             "fileVersion": "2.1.100.6272"
+          }
+        }
+      },
+      "Google.Apis/1.78.0": {
+        "dependencies": {
+          "Google.Apis.Core": "1.78.0"
+        },
+        "runtime": {
+          "lib/net6.0/Google.Apis.dll": {
+            "assemblyVersion": "1.78.0.0",
+            "fileVersion": "1.78.0.0"
+          }
+        }
+      },
+      "Google.Apis.Auth/1.78.0": {
+        "dependencies": {
+          "Google.Apis": "1.78.0",
+          "Google.Apis.Core": "1.78.0",
+          "System.Management": "7.0.2"
+        },
+        "runtime": {
+          "lib/net6.0/Google.Apis.Auth.dll": {
+            "assemblyVersion": "1.78.0.0",
+            "fileVersion": "1.78.0.0"
+          }
+        }
+      },
+      "Google.Apis.Calendar.v3/1.78.0.4320": {
+        "dependencies": {
+          "Google.Apis": "1.78.0",
+          "Google.Apis.Auth": "1.78.0"
+        },
+        "runtime": {
+          "lib/net6.0/Google.Apis.Calendar.v3.dll": {
+            "assemblyVersion": "1.78.0.4320",
+            "fileVersion": "1.78.0.4320"
+          }
+        }
+      },
+      "Google.Apis.Core/1.78.0": {
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.4"
+        },
+        "runtime": {
+          "lib/net6.0/Google.Apis.Core.dll": {
+            "assemblyVersion": "1.78.0.0",
+            "fileVersion": "1.78.0.0"
           }
         }
       },
@@ -64,6 +113,14 @@
           }
         }
       },
+      "Newtonsoft.Json/13.0.4": {
+        "runtime": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.4.30916"
+          }
+        }
+      },
       "Npgsql/11.0.0": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
@@ -84,11 +141,38 @@
           }
         }
       },
+      "System.CodeDom/7.0.0": {
+        "runtime": {
+          "lib/net7.0/System.CodeDom.dll": {
+            "assemblyVersion": "7.0.0.0",
+            "fileVersion": "7.0.22.51805"
+          }
+        }
+      },
       "System.Diagnostics.DiagnosticSource/11.0.0": {
         "runtime": {
           "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "11.0.0.0",
             "fileVersion": "11.0.26.53018"
+          }
+        }
+      },
+      "System.Management/7.0.2": {
+        "dependencies": {
+          "System.CodeDom": "7.0.0"
+        },
+        "runtime": {
+          "lib/net7.0/System.Management.dll": {
+            "assemblyVersion": "7.0.0.2",
+            "fileVersion": "7.0.723.27404"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net7.0/System.Management.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "7.0.0.2",
+            "fileVersion": "7.0.723.27404"
           }
         }
       }
@@ -106,6 +190,34 @@
       "sha512": "sha512-zKwgGfxkDIVLGU2WIsl57DwTgj17+fa5v0u2eiVMxU92GXN2fRIn2M8QMGtyGFrPSbVOYKgGFxAxEFL6CB9tTw==",
       "path": "dapper/2.1.100",
       "hashPath": "dapper.2.1.100.nupkg.sha512"
+    },
+    "Google.Apis/1.78.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pKMYqVircLwkdWwTIkNlwJ8FlUNuG9ZqkmnyJ03vJ51j/Ph59+C/Cp4XWLj0NeeTH6LmLaScweJ3kw+kjZ+clg==",
+      "path": "google.apis/1.78.0",
+      "hashPath": "google.apis.1.78.0.nupkg.sha512"
+    },
+    "Google.Apis.Auth/1.78.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-C+Jzd1tTqZ3/2wVi5Tlkcvqt/+o67/JHvXSZCy89CfhSRwL5bm1HsKbk1KM0sBKGc/RKC8Pr/FsG6n6OZO/MFA==",
+      "path": "google.apis.auth/1.78.0",
+      "hashPath": "google.apis.auth.1.78.0.nupkg.sha512"
+    },
+    "Google.Apis.Calendar.v3/1.78.0.4320": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-46BVrrCws0muRQ+ws6nu+v3ao/Xm4tx6CVmR9l+NIAVImfqM5e3dLDdG6eeWiDVJy6HVotmGh0p8BSipnkBkVw==",
+      "path": "google.apis.calendar.v3/1.78.0.4320",
+      "hashPath": "google.apis.calendar.v3.1.78.0.4320.nupkg.sha512"
+    },
+    "Google.Apis.Core/1.78.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-rkiq62czYwim6XtS4GEI80zQMOHZbB8UqP3oeFcjvj8x5bUmdWagcT7oHQeQhMR1eq9tbmpvYvNy490iDvk6bQ==",
+      "path": "google.apis.core/1.78.0",
+      "hashPath": "google.apis.core.1.78.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.OpenApi/10.0.2": {
       "type": "package",
@@ -135,6 +247,13 @@
       "path": "microsoft.openapi/2.0.0",
       "hashPath": "microsoft.openapi.2.0.0.nupkg.sha512"
     },
+    "Newtonsoft.Json/13.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A==",
+      "path": "newtonsoft.json/13.0.4",
+      "hashPath": "newtonsoft.json.13.0.4.nupkg.sha512"
+    },
     "Npgsql/11.0.0": {
       "type": "package",
       "serviceable": true,
@@ -149,12 +268,26 @@
       "path": "swashbuckle.aspnetcore.swaggerui/11.0.1",
       "hashPath": "swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512"
     },
+    "System.CodeDom/7.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GLltyqEsE5/3IE+zYRP5sNa1l44qKl9v+bfdMcwg+M9qnQf47wK3H0SUR/T+3N4JEQXF3vV4CSuuo0rsg+nq2A==",
+      "path": "system.codedom/7.0.0",
+      "hashPath": "system.codedom.7.0.0.nupkg.sha512"
+    },
     "System.Diagnostics.DiagnosticSource/11.0.0": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-+boRR9uSKiIPtFeRLGwO5xylhDF80xpwM+dmk5jgIqqeUKLbujGkGICMTKqQrBzKO6fIp8BU8DV6YZkQukqo3A==",
       "path": "system.diagnostics.diagnosticsource/11.0.0",
       "hashPath": "system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+    },
+    "System.Management/7.0.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/qEUN91mP/MUQmJnM5y5BdT7ZoPuVrtxnFlbJ8a3kBJGhe2wCzBfnPFtK2wTtEEcf3DMGR9J00GZZfg6HRI6yA==",
+      "path": "system.management/7.0.2",
+      "hashPath": "system.management.7.0.2.nupkg.sha512"
     }
   }
 }

@@ -1,6 +1,7 @@
 using Backend.models.dtos.Psicologas;
 using Backend.services.Psicologas;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Backend.Controllers
 {
@@ -15,7 +16,8 @@ namespace Backend.Controllers
         {
             _psicologaService = psicologasService;
         }
-
+        
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerPsicologaPorId")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -24,6 +26,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerLogin")]
         public async Task<IActionResult> GetLogin(
             string email)
@@ -34,6 +37,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPut("/ActualizarDatos")]
         public async Task<IActionResult> Update(
             UpdatePsicologaDto dto)

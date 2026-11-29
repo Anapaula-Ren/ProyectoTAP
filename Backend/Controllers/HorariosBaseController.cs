@@ -1,6 +1,7 @@
 using Backend.models.dtos.HorariosBase;
 using Backend.services.HorariosBase;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Backend.Controllers
 {
@@ -16,6 +17,7 @@ namespace Backend.Controllers
             _horariosBaseService = horariosBaseService;
         }
 
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerHorarioPorPsicologaId")]
         public async Task<IActionResult> GetByPsicologa(
             int psicologaId)
@@ -26,6 +28,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPost("/AgregarHorario")]
         public async Task<IActionResult> Create(
             CreateHorarioBaseDto dto)
@@ -36,6 +39,7 @@ namespace Backend.Controllers
             return Ok(new { success = result });
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpDelete("/EliminarHorario")]
         public async Task<IActionResult> Delete(
             int id)

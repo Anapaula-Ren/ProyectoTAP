@@ -9,6 +9,9 @@ using Backend.services.Citas;
 using Backend.services.HorariosBase;
 using Backend.services.Pacientes;
 using Backend.services.Psicologas;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Text.Json;
+using System.Threading.RateLimiting;
 
 Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
 var builder = WebApplication.CreateBuilder(args);
@@ -17,7 +20,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Implementaion de Dapper
 builder.Services.AddSingleton<DapperContext>();
 builder.Services.AddScoped<IDapperService, DapperService>();
-//Repositorios y Servicios
+
+//Repositorios y Servicios de los Endpoints
 builder.Services.AddScoped<IPacientesRepository,PacientesRepository>();
 builder.Services.AddScoped<IPacientesService,PacientesService>();
 builder.Services.AddScoped<IPsicologasRepository,PsicologasRepository>();
@@ -33,6 +37,70 @@ builder.Services.AddScoped<ICitasService,CitasService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+//Rate Limiter
+builder.Services.AddRateLimiter(options =>
+{
+
+    //Politica de Prueba
+     options.AddFixedWindowLimiter(
+        "TestPolicy",
+        config =>
+        {
+            config.PermitLimit = 3;
+            config.Window = TimeSpan.FromMinutes(1);
+            config.QueueLimit = 0;
+        });
+
+    // Lectura (GET)
+    options.AddFixedWindowLimiter(
+        "ReadPolicy",
+        config =>
+        {
+            config.PermitLimit = 20;
+            config.Window = TimeSpan.FromMinutes(1);
+
+            config.QueueLimit = 0;
+
+            config.QueueProcessingOrder =
+                QueueProcessingOrder.OldestFirst;
+        });
+
+    // Escritura (POST, PUT, PATCH, DELETE)
+    options.AddFixedWindowLimiter(
+        "WritePolicy",
+        config =>
+        {
+            config.PermitLimit = 10;
+            config.Window = TimeSpan.FromMinutes(1);
+
+            config.QueueLimit = 0;
+
+            config.QueueProcessingOrder =
+                QueueProcessingOrder.OldestFirst;
+        });
+
+    //Mensaje de Error cuando se reciben muchas peticiones
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.OnRejected = async (context, token) =>
+    {
+        context.HttpContext.Response.StatusCode = 429;
+
+        context.HttpContext.Response.ContentType =
+            "application/json";
+
+        var response = new
+        {
+            Success = false,
+            Message = "Se ha excedido el límite de solicitudes permitidas. Intente nuevamente en unos momentos."
+        };
+
+        await context.HttpContext.Response.WriteAsync(
+            JsonSerializer.Serialize(response),
+            token);
+    };
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -47,6 +115,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
+app.UseRateLimiter();
 app.MapControllers();
 app.UseSwaggerUI();
 app.Run();

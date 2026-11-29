@@ -61,15 +61,15 @@ export const useAppointments = () => {
       // El backend pide la hora con segundos, así que la formateamos (ej. "09:00" -> "09:00:00")
       const horaFormateada = nuevaCita.hora_cita.length === 5 ? `${nuevaCita.hora_cita}:00` : nuevaCita.hora_cita
 
-      const bodyCita = {
-        psicologaId: 1, // Asumimos que la psicóloga principal es la 1
+        const bodyCita = {
+        psicologaId: 1, 
         pacienteId: pacienteId,
         fechaCita: nuevaCita.fecha_cita, 
         horaInicio: horaFormateada, 
         horaFin: horaFormateada, 
         estado: "Pendiente", 
-        motivoConsulta: nuevaCita.categoria, // Guardamos la categoría aquí
-        notasPsicologa: ""
+        motivoConsulta: nuevaCita.categoria
+        
       }
 
       const resCita = await fetch(`${API_URL}/CrearCita`, {

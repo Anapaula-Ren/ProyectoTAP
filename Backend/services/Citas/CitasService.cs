@@ -1,18 +1,22 @@
 using Backend.dapper;
 using Backend.models;
+using Backend.models.dtos;
 using Backend.models.dtos.Citas;
 using Backend.Repository.Citas;
+using Backend.services.GoogleCalendar;
 
 namespace Backend.services.Citas
 {
     public class CitasService : ICitasService
     {
         private readonly ICitasRepository _citasRepository;
+        private readonly IGoogleCalendarService _googleCalendarService;
 
         public CitasService(
-            ICitasRepository citasRepository)
+            ICitasRepository citasRepository, IGoogleCalendarService googleCalendarService)
         {
             _citasRepository = citasRepository;
+            _googleCalendarService = googleCalendarService;
         }
 
         public async Task<IReadOnlyList<Cita>> GetAll(
@@ -51,10 +55,51 @@ namespace Backend.services.Citas
             return response.Result as Cita;
         }
 
-        public async Task<DapperResponse> Create(
-            CreateCitaDto dto)
+        public async Task<DapperResponse> Create(CreateCitaDto dto)
         {
-            return await _citasRepository.Create(dto);
+            var response =
+                await _citasRepository.Create(dto);
+
+            if (response.Success)
+            {
+                try
+                {
+                    var evento =
+                        new GoogleCalendarEventDto
+                        {
+                            PacienteNombre =
+                                "Carlos Eduardo Garza",
+
+                            PacienteEmail =
+                                "carlos.garza@email.com",
+
+                            PsicologaNombre =
+                                "Dra. Camila Domínguez",
+
+                            FechaCita =
+                                dto.FechaCita,
+
+                            HoraInicio =
+                                dto.HoraInicio,
+
+                            HoraFin =
+                                dto.HoraFin!.Value,
+
+                            MotivoConsulta =
+                                dto.MotivoConsulta
+                        };
+
+                    await _googleCalendarService
+                        .CrearEvento(evento);
+                }
+                catch (Exception ex)
+                {
+                    response.InnerException =
+                        $"La cita se creó correctamente, pero falló Google Calendar: {ex.Message}";
+                }
+            }
+
+            return response;
         }
 
         public async Task<DapperResponse> Update(

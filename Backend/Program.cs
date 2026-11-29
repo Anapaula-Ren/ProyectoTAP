@@ -6,6 +6,7 @@ using Backend.Repository.Pacientes;
 using Backend.Repository.Psicologas;
 using Backend.services.BloqueosAgenda;
 using Backend.services.Citas;
+using Backend.services.GoogleCalendar;
 using Backend.services.HorariosBase;
 using Backend.services.Pacientes;
 using Backend.services.Psicologas;
@@ -33,9 +34,12 @@ builder.Services.AddScoped<IBloqueosAgendaService,BloqueosAgendaService>();
 builder.Services.AddScoped<ICitasRepository,CitasRepository>();
 builder.Services.AddScoped<ICitasService,CitasService>();
 
+//Implementacion de Google Calendar
+builder.Services.AddScoped<IGoogleCalendarService,GoogleCalendarService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
 
 //Rate Limiter
 builder.Services.AddRateLimiter(options =>

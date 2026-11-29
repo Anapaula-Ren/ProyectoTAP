@@ -54,18 +54,28 @@ export const useAppointments = () => {
         body: JSON.stringify(bodyPaciente)
       })
       
-      const dataPaciente = await resPaciente.json()
+           const dataPaciente = await resPaciente.json()
       
-      // Buscamos el ID del paciente en la respuesta del backend
-      const pacienteId = dataPaciente.result?.id 
+      let pacienteId = dataPaciente.result?.id 
                     || dataPaciente.Result?.id 
                     || dataPaciente.paciente?.id 
                     || dataPaciente.result?.pacienteId;
 
-      // Si el backend falló y no hay ID, cancelamos todo
+      // SI EL BACKEND NO DEVUELVE EL ID (porque el result viene en null)
+      // Hacemos una trampa: consultamos la lista de pacientes y tomamos el último
+      if (!pacienteId && (dataPaciente.success || dataPaciente.Success)) {
+          const resLista = await fetch(`${API_URL}/ObtenerPacientes`)
+          const lista = await resLista.json()
+          
+          if (lista && lista.length > 0) {
+              // Como se acaba de crear, el último de la lista es el nuestro
+              pacienteId = lista[lista.length - 1].id 
+          }
+      }
+
+      // Si de plano no encontramos nada, cancelamos la cita
       if (!pacienteId) {
         alert("Error: No se pudo registrar al paciente. Intenta de nuevo.");
-        console.error("Respuesta del backend al crear paciente:", dataPaciente);
         return false;
       }
 
@@ -108,11 +118,12 @@ export const useAppointments = () => {
       if (dataCita.success || dataCita.Success) {
         await fetchCitas() 
         return true
+      } else {
+        // Si el backend rechaza por choque de horario (o cualquier error)
+        const mensajeError = dataCita.innerException || dataCita.InnerException || "No se pudo agendar la cita."
+        alert(`⚠️ ${mensajeError}`)
+        return false
       }
-      
-      // Si hubo un error de negocio (ej. choque de horario)
-      alert("Error al agendar: " + (dataCita.innerException || dataCita.InnerException || "Intenta con otra hora."));
-      return false
 
     } catch (error) {
       console.error("Error de conexión:", error)

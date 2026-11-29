@@ -53,7 +53,20 @@ namespace Backend.services.Pacientes
         public async Task<DapperResponse> ObtenerOCrear(
             CreatePacienteDto dto)
         {
-            return await _pacientesRepository.ObtenerOCrear(dto);
+            var response =
+                await _pacientesRepository.ObtenerOCrear(dto);
+
+            if (response.Success
+                && response.Result != null)
+            {
+                var pacienteResponse =
+                    await _pacientesRepository.GetById(
+                        Convert.ToInt32(response.Result));
+
+                return pacienteResponse;
+            }
+
+            return response;
         }
 
         public async Task<DapperResponse> Update(

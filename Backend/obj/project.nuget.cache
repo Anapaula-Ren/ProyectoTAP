@@ -1,17 +1,24 @@
 {
   "version": 2,
-  "dgSpecHash": "LNnNKGtgajE=",
+  "dgSpecHash": "nPkS/dbqytI=",
   "success": true,
   "projectFilePath": "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\derek\\.nuget\\packages\\dapper\\2.1.100\\dapper.2.1.100.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\google.apis\\1.78.0\\google.apis.1.78.0.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\google.apis.auth\\1.78.0\\google.apis.auth.1.78.0.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\google.apis.calendar.v3\\1.78.0.4320\\google.apis.calendar.v3.1.78.0.4320.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\google.apis.core\\1.78.0\\google.apis.core.1.78.0.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.2\\microsoft.aspnetcore.openapi.10.0.2.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.0\\microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\11.0.0\\microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\11.0.1\\swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512",
-    "C:\\Users\\derek\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.0\\system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+    "C:\\Users\\derek\\.nuget\\packages\\system.codedom\\7.0.0\\system.codedom.7.0.0.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.0\\system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512",
+    "C:\\Users\\derek\\.nuget\\packages\\system.management\\7.0.2\\system.management.7.0.2.nupkg.sha512"
   ],
   "logs": [
     {

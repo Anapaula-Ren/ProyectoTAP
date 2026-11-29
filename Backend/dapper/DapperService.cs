@@ -145,38 +145,42 @@ namespace Backend.dapper
             try
             {
                 using IDbConnection connection =
-                    _dapperContext.CreateConnection(connectionId);
+                    _dapperContext.CreateConnection(
+                        connectionId);
 
-                string sql;
-
-                if (parameters != null && parameters.ParameterNames.Any())
-                {
-                    var parameterList = string.Join(
+                string parameterList =
+                    string.Join(
                         ",",
-                        parameters.ParameterNames.Select(x => $"@{x}"));
+                        parameters!.ParameterNames
+                            .Select(x => $"@{x}"));
 
-                    sql = $"CALL {procedure}({parameterList})";
-                }
-                else
-                {
-                    sql = $"CALL {procedure}()";
-                }
+                string sql =
+                    $"CALL {procedure}({parameterList})";
 
                 await connection.ExecuteAsync(
                     sql,
                     parameters);
 
+                int? id = null;
+
+                if(parameters.ParameterNames.Contains("p_id"))
+                {
+                    id =
+                        parameters.Get<int?>("p_id");
+                }
+
                 return new DapperResponse
                 {
-                    Success = true
+                    Success = true,
+                    Result = id
                 };
             }
-            catch (Exception ex)
+            catch(Exception ex)
             {
                 return new DapperResponse
                 {
                     Success = false,
-                    InnerException = ex.ToString()
+                    InnerException = ex.Message
                 };
             }
         }

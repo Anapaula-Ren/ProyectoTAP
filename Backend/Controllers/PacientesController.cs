@@ -1,6 +1,7 @@
 using Backend.models.dtos.Pacientes;
 using Backend.services.Pacientes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Backend.Controllers
 {
@@ -16,6 +17,7 @@ namespace Backend.Controllers
             _service = service;
         }
 
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerPacientes")]
         public async Task<IActionResult> GetAll(
             [FromQuery] string? busqueda)
@@ -26,6 +28,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerPacientePorId")]
         public async Task<IActionResult> GetById(
             int id)
@@ -41,6 +44,7 @@ namespace Backend.Controllers
             return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPost("/CrearPaciente")]
         public async Task<IActionResult> Create(
             [FromBody] CreatePacienteDto dto)
@@ -48,9 +52,10 @@ namespace Backend.Controllers
             var result =
                 await _service.Create(dto);
 
-            return Ok(new { result.Success, result.InnerException});
+            return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPost("/ObtenerOCrearPaciente")]
         public async Task<IActionResult> ObtenerOCrear(
             [FromBody] CreatePacienteDto dto)
@@ -58,9 +63,10 @@ namespace Backend.Controllers
             var result =
                 await _service.ObtenerOCrear(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpPut("/ActualizarPaciente")]
         public async Task<IActionResult> Update(
             [FromBody] UpdatePacienteDto dto)
@@ -68,9 +74,10 @@ namespace Backend.Controllers
             var result =
                 await _service.Update(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
+        [EnableRateLimiting("WritePolicy")]
         [HttpDelete("/EliminarPaciente")]
         public async Task<IActionResult> Delete(
             int id)
@@ -78,7 +85,7 @@ namespace Backend.Controllers
             var result =
                 await _service.Delete(id);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

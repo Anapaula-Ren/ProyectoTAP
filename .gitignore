@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Google Calendar
+Backend/Credentials/
+Backend/Credentials/*.json
+
+# .NET
+**/bin/
+**/obj/

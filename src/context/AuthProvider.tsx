@@ -8,40 +8,37 @@ const AuthProvider = ({ children }: Props) => {
         return sessionStorage.getItem('psico_auth') === 'true'
     })
 
-    // Ahora la función recibe el email y la contraseña
     const login = async (email: string, password: string) => {
-         if (password === "admin") {
-            setIsAuthenticated(true)
-            sessionStorage.setItem('psico_auth', 'true')
-            return true
-        }
-        return false
-        
-        /*try {
-            // AQUÍ PONES LA URL DE TU COMPAÑERO (Local o la de Render)
-            const response = await fetch('http://localhost:5000/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ correo: email, password: password })
-            })
+        try {
+            // 1. Hacemos la petición GET al endpoint de tu compañero
+            // OJO: Asegúrate de que el puerto sea el correcto (5199 según lo que vimos)
+            const response = await fetch(`http://localhost:5199/ObtenerLogin?email=${encodeURIComponent(email)}`)
+            
+            if (!response.ok) {
+                return false // Si el servidor falla o el correo no existe
+            }
 
-            if (response.ok) {
-                // Si la base de datos dice "Sí existe", guardamos la sesión
+            const data = await response.json()
+
+            // 2. Validamos la contraseña
+            // Tu compañero devuelve el objeto con la propiedad "passwordHash"
+            if (data && data.passwordHash === password) {
                 setIsAuthenticated(true)
                 sessionStorage.setItem('psico_auth', 'true')
                 return true
             }
-            return false
+            
+            return false // La contraseña no coincide
         } catch (error) {
-            console.error("Error de conexión", error)
+            console.error("Error de conexión con el servidor:", error)
             return false
-        }*/
+        }
     }
 
-     const logout = () => {
-    setIsAuthenticated(false)
-    sessionStorage.removeItem('psico_auth') // Borra la sesión guardada
-  }
+    const logout = () => {
+        setIsAuthenticated(false)
+        sessionStorage.removeItem('psico_auth')
+    }
 
     return (
         <AuthContext.Provider value={{ isAuthenticated, login, logout }}>

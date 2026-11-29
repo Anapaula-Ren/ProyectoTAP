@@ -17,13 +17,14 @@ export const useAppointments = () => {
       
       const data = await response.json()
       
-      // ¡MAGIA AQUÍ! Traducimos lo que devuelve .NET a lo que espera tu Tabla de React
+      // TRADUCCIÓN: Adaptamos la respuesta del Backend a lo que espera tu Tabla
       const citasTraducidas = data.map((cita: any) => ({
         id_cita: cita.id,
         nombre_paciente: cita.pacienteNombre || 'Paciente',
         numero_telefono: cita.pacienteTelefono || 'Sin teléfono',
+        email: cita.pacienteEmail || 'Sin correo', // Por si acaso
         edad: 0, // El backend no guarda edad
-        categoria: cita.motivoConsulta || 'General', // Usamos motivoConsulta
+        categoria: cita.motivoConsulta || 'General', 
         fecha_cita: cita.fechaCita,
         hora_cita: cita.horaInicio ? cita.horaInicio.substring(0, 5) : '00:00'
       }))
@@ -38,12 +39,13 @@ export const useAppointments = () => {
 
   const addCita = async (nuevaCita: Omit<AppointmentType, 'id_cita'>) => {
     try {
-           // Crear al paciente
+      // ==========================================
+      // PASO 1: Crear al paciente
+      // ==========================================
       const bodyPaciente = {
         nombreCompleto: nuevaCita.nombre_paciente,
         telefono: nuevaCita.numero_telefono,
         email: nuevaCita.email 
-      
       }
 
       const resPaciente = await fetch(`${API_URL}/ObtenerOCrearPaciente`, {
@@ -53,33 +55,45 @@ export const useAppointments = () => {
       })
       
       const dataPaciente = await resPaciente.json()
+      
+      // Buscamos el ID del paciente en la respuesta del backend
+      const pacienteId = dataPaciente.result?.id 
+                    || dataPaciente.Result?.id 
+                    || dataPaciente.paciente?.id 
+                    || dataPaciente.result?.pacienteId;
 
-// Buscamos el ID en las propiedades que devuelve .NET
-const pacienteId = dataPaciente.result?.id 
-             || dataPaciente.Result?.id 
-             || dataPaciente.paciente?.id 
-             || dataPaciente.result?.pacienteId;
+      // Si el backend falló y no hay ID, cancelamos todo
+      if (!pacienteId) {
+        alert("Error: No se pudo registrar al paciente. Intenta de nuevo.");
+        console.error("Respuesta del backend al crear paciente:", dataPaciente);
+        return false;
+      }
 
-// Si no lo encuentra, detenemos todo y avisamos
-if (!pacienteId) {
-    alert("Error: No se pudo registrar al paciente. Contacta al administrador.");
-    console.error("Respuesta del backend:", dataPaciente);
-    return false;
-}
-
-      // PASO 2: Crear la Cita
-      // El backend pide la hora con segundos, así que la formateamos (ej. "09:00" -> "09:00:00")
+      // ==========================================
+      // PASO 2: Calcular la hora de fin (+50 min)
+      // ==========================================
+      // Formateamos la hora de inicio agregando los segundos ("10:00" -> "10:00:00")
       const horaFormateada = nuevaCita.hora_cita.length === 5 ? `${nuevaCita.hora_cita}:00` : nuevaCita.hora_cita
 
-        const bodyCita = {
+      // Usamos un objeto Date para sumar los minutos de duración
+      const fechaInicio = new Date(`${nuevaCita.fecha_cita}T${horaFormateada}`)
+      fechaInicio.setMinutes(fechaInicio.getMinutes() + 50) // Sumamos 50 min (ajusta si es necesario)
+
+      // Extraemos la hora de fin en formato "HH:MM:SS"
+      const horaFinFormateada = fechaInicio.toTimeString().split(' ')[0] 
+
+      // ==========================================
+      // PASO 3: Crear la Cita
+      // ==========================================
+      const bodyCita = {
         psicologaId: 1, 
         pacienteId: pacienteId,
         fechaCita: nuevaCita.fecha_cita, 
         horaInicio: horaFormateada, 
-        horaFin: horaFormateada, 
+        horaFin: horaFinFormateada, // <-- Usamos la hora calculada
         estado: "Pendiente", 
-        motivoConsulta: nuevaCita.categoria
-        
+        motivoConsulta: nuevaCita.categoria, 
+        notasPsicologa: ""
       }
 
       const resCita = await fetch(`${API_URL}/CrearCita`, {
@@ -90,13 +104,19 @@ if (!pacienteId) {
       
       const dataCita = await resCita.json()
 
+      // Como tu compañero ahora devuelve el DapperResponse directo, validamos "success"
       if (dataCita.success || dataCita.Success) {
         await fetchCitas() 
         return true
       }
+      
+      // Si hubo un error de negocio (ej. choque de horario)
+      alert("Error al agendar: " + (dataCita.innerException || dataCita.InnerException || "Intenta con otra hora."));
       return false
+
     } catch (error) {
-      console.error(error)
+      console.error("Error de conexión:", error)
+      alert("Ocurrió un error de conexión con el servidor.")
       return false
     }
   }

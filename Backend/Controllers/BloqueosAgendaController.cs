@@ -11,7 +11,8 @@ namespace Backend.Controllers
     {
         private readonly IBloqueosAgendaService _bloqueosAgendaService;
 
-        public BloqueosAgendaController(IBloqueosAgendaService bloqueosAgendaService)
+        public BloqueosAgendaController(
+            IBloqueosAgendaService bloqueosAgendaService)
         {
             _bloqueosAgendaService = bloqueosAgendaService;
         }
@@ -35,17 +36,18 @@ namespace Backend.Controllers
             var result =
                 await _bloqueosAgendaService.Create(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
         [HttpDelete("/EliminarBloqueoAgenda")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Delete(
+            int id)
         {
             var result =
                 await _bloqueosAgendaService.Delete(id);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

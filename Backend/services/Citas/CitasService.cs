@@ -60,42 +60,52 @@ namespace Backend.services.Citas
             var response =
                 await _citasRepository.Create(dto);
 
-            if (response.Success)
+            if (response.Success && response.Result != null)
             {
                 try
                 {
-                    var evento =
-                        new GoogleCalendarEventDto
-                        {
-                            PacienteNombre =
-                                "Carlos Eduardo Garza",
+                    var citaResponse = await _citasRepository.GetById(Convert.ToInt32(response.Result));
 
-                            PacienteEmail =
-                                "carlos.garza@email.com",
+                    if (citaResponse.Success && citaResponse.Result != null)
+                    {
+                        Cita cita =
+                            (Cita)citaResponse.Result;
 
-                            PsicologaNombre =
-                                "Dra. Camila Domínguez",
+                        var evento =
+                            new GoogleCalendarEventDto
+                            {
+                                PacienteNombre =
+                                    cita.PacienteNombre ?? string.Empty,
 
-                            FechaCita =
-                                dto.FechaCita,
+                                PacienteEmail =
+                                    cita.PacienteEmail ?? string.Empty,
 
-                            HoraInicio =
-                                dto.HoraInicio,
+                                PsicologaNombre =
+                                    cita.PsicologaNombre ?? string.Empty,
 
-                            HoraFin =
-                                dto.HoraFin!.Value,
+                                FechaCita =
+                                    cita.FechaCita,
 
-                            MotivoConsulta =
-                                dto.MotivoConsulta
-                        };
+                                HoraInicio =
+                                    TimeOnly.FromTimeSpan(
+                                        cita.HoraInicio),
 
-                    await _googleCalendarService
-                        .CrearEvento(evento);
+                                HoraFin =
+                                    TimeOnly.FromTimeSpan(
+                                        cita.HoraFin),
+
+                                MotivoConsulta =
+                                    cita.MotivoConsulta
+                            };
+
+                        await _googleCalendarService
+                            .CrearEvento(evento);
+                    }
                 }
                 catch (Exception ex)
                 {
                     response.InnerException =
-                        $"La cita se creó correctamente, pero falló Google Calendar: {ex.Message}";
+                        $"Google Calendar: {ex.Message}";
                 }
             }
 

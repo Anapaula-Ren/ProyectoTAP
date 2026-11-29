@@ -52,7 +52,7 @@ namespace Backend.Controllers
             var result =
                 await _service.Create(dto);
 
-            return Ok(new { result.Success, result.InnerException});
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -63,7 +63,7 @@ namespace Backend.Controllers
             var result =
                 await _service.ObtenerOCrear(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -74,7 +74,7 @@ namespace Backend.Controllers
             var result =
                 await _service.Update(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -85,7 +85,7 @@ namespace Backend.Controllers
             var result =
                 await _service.Delete(id);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

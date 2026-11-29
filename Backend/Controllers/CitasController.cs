@@ -52,7 +52,7 @@ namespace Backend.Controllers
             var result =
                 await _citasService.Create(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -63,7 +63,7 @@ namespace Backend.Controllers
             var result =
                 await _citasService.Update(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -74,7 +74,7 @@ namespace Backend.Controllers
             var result =
                 await _citasService.UpdateEstado(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -85,7 +85,7 @@ namespace Backend.Controllers
             var result =
                 await _citasService.Delete(id);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

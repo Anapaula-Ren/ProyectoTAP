@@ -16,12 +16,14 @@ namespace Backend.Controllers
         {
             _psicologaService = psicologasService;
         }
-        
+
         [EnableRateLimiting("ReadPolicy")]
         [HttpGet("/ObtenerPsicologaPorId")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetById(
+            int id)
         {
-            var result = await _psicologaService.GetById(id);
+            var result =
+                await _psicologaService.GetById(id);
 
             return Ok(result);
         }
@@ -45,7 +47,7 @@ namespace Backend.Controllers
             var result =
                 await _psicologaService.Update(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

@@ -36,7 +36,7 @@ namespace Backend.Controllers
             var result =
                 await _horariosBaseService.Create(dto);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
 
         [EnableRateLimiting("WritePolicy")]
@@ -47,7 +47,7 @@ namespace Backend.Controllers
             var result =
                 await _horariosBaseService.Delete(id);
 
-            return Ok(new { success = result });
+            return Ok(result);
         }
     }
 }

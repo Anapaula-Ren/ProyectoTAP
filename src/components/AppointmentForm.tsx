@@ -13,6 +13,7 @@ function AppointmentForm({ fechaCita, horaCita }: Props) {
   const [formData, setFormData] = useState({
     nombreCompleto: '',
     numeroTelefono: '',
+    email: '',
     edad: '',
     categoria: ''
   })
@@ -32,6 +33,7 @@ function AppointmentForm({ fechaCita, horaCita }: Props) {
     const nuevaCita = {
       nombre_paciente: formData.nombreCompleto,
       numero_telefono: formData.numeroTelefono,
+      email: formData.email, 
       edad: Number(formData.edad),
       categoria: formData.categoria,
       fecha_cita: fechaCita,
@@ -41,7 +43,7 @@ function AppointmentForm({ fechaCita, horaCita }: Props) {
     const success = await addCita(nuevaCita)
     if (success) {
       alert('¡Cita agendada con éxito!')
-      setFormData({ nombreCompleto: '', numeroTelefono: '', edad: '', categoria: '' }) // Limpiar
+      setFormData({ nombreCompleto: '', numeroTelefono: '', email: '', edad: '', categoria: '' }) // Limpiar
     } else {
       alert('Error al agendar la cita.')
     }
@@ -58,6 +60,16 @@ function AppointmentForm({ fechaCita, horaCita }: Props) {
         <div className="form-group">
           <label>Número de teléfono</label>
           <input type="tel" name="numeroTelefono" value={formData.numeroTelefono} onChange={handleChange} required />
+        </div>
+                <div className="form-group">
+          <label>Correo Electrónico</label>
+          <input 
+            type="email" 
+            name="email" 
+            value={formData.email} 
+            onChange={handleChange} 
+            required 
+          />
         </div>
         <div className="form-group">
           <label>Edad</label>

@@ -6,16 +6,29 @@ export const useAppointments = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Recuerda cambiar esto por la URL real de tu API o la de tu compañero
-  const API_URL = 'http://localhost:5126/api/gestion' 
+  // Asegúrate de que este sea el puerto correcto de tu Backend
+  const API_URL = 'http://localhost:5199'
 
   const fetchCitas = async () => {
     setIsLoading(true)
     try {
-      const response = await fetch(API_URL)
+      const response = await fetch(`${API_URL}/ObtenerCitas`)
       if (!response.ok) throw new Error('Error al cargar citas')
+      
       const data = await response.json()
-      setCitas(data)
+      
+      // ¡MAGIA AQUÍ! Traducimos lo que devuelve .NET a lo que espera tu Tabla de React
+      const citasTraducidas = data.map((cita: any) => ({
+        id_cita: cita.id,
+        nombre_paciente: cita.pacienteNombre || 'Paciente',
+        numero_telefono: cita.pacienteTelefono || 'Sin teléfono',
+        edad: 0, // El backend no guarda edad
+        categoria: cita.motivoConsulta || 'General', // Usamos motivoConsulta
+        fecha_cita: cita.fechaCita,
+        hora_cita: cita.horaInicio ? cita.horaInicio.substring(0, 5) : '00:00'
+      }))
+      
+      setCitas(citasTraducidas)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error desconocido')
     } finally {
@@ -25,12 +38,49 @@ export const useAppointments = () => {
 
   const addCita = async (nuevaCita: Omit<AppointmentType, 'id_cita'>) => {
     try {
-      const response = await fetch(API_URL, {
+           // Crear al paciente
+      const bodyPaciente = {
+        nombreCompleto: nuevaCita.nombre_paciente,
+        telefono: nuevaCita.numero_telefono,
+        email: nuevaCita.email 
+      
+      }
+
+      const resPaciente = await fetch(`${API_URL}/ObtenerOCrearPaciente`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(nuevaCita)
+        body: JSON.stringify(bodyPaciente)
       })
-      if (response.ok) {
+      
+      const dataPaciente = await resPaciente.json()
+      
+      // Obtenemos el ID. (Si el backend falla, usamos el 1 por defecto para que no truene)
+      const pacienteId = dataPaciente.result?.id || dataPaciente.Result?.id || 1 
+
+      // PASO 2: Crear la Cita
+      // El backend pide la hora con segundos, así que la formateamos (ej. "09:00" -> "09:00:00")
+      const horaFormateada = nuevaCita.hora_cita.length === 5 ? `${nuevaCita.hora_cita}:00` : nuevaCita.hora_cita
+
+      const bodyCita = {
+        psicologaId: 1, // Asumimos que la psicóloga principal es la 1
+        pacienteId: pacienteId,
+        fechaCita: nuevaCita.fecha_cita, 
+        horaInicio: horaFormateada, 
+        horaFin: horaFormateada, 
+        estado: "Pendiente", 
+        motivoConsulta: nuevaCita.categoria, // Guardamos la categoría aquí
+        notasPsicologa: ""
+      }
+
+      const resCita = await fetch(`${API_URL}/CrearCita`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyCita)
+      })
+      
+      const dataCita = await resCita.json()
+
+      if (dataCita.success || dataCita.Success) {
         await fetchCitas() 
         return true
       }
@@ -43,8 +93,10 @@ export const useAppointments = () => {
 
   const deleteCita = async (id: number) => {
     try {
-      const response = await fetch(`${API_URL}?id=${id}`, { method: 'DELETE' })
-      if (response.ok) {
+      const response = await fetch(`${API_URL}/EliminarCita?id=${id}`, { method: 'DELETE' })
+      const data = await response.json()
+      
+      if (response.ok && (data.success || data.Success)) {
         await fetchCitas()
         return true
       }

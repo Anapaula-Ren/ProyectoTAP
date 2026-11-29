@@ -7,10 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencias y compilaciones
+node_modules/
+dist/
+dist-ssr/
+build/
+
+# Archivos locales
 *.local
+
 
 # Editor directories and files
 .vscode/*
@@ -27,6 +32,14 @@ dist-ssr
 Backend/Credentials/
 Backend/Credentials/*.json
 
+
+
 # .NET
-**/bin/
-**/obj/
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Configuraciones de VS Code
+.vscode/

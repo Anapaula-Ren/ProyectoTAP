@@ -1,0 +1,84 @@
+using Backend.models.dtos.Citas;
+using Backend.services.Citas;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Backend.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class CitasController : ControllerBase
+    {
+        private readonly ICitasService _citasService;
+
+        public CitasController(ICitasService citasService)
+        {
+            _citasService = citasService;
+        }
+
+        [HttpGet("/ObtenerCitas")]
+        public async Task<IActionResult> GetAll(
+            [FromQuery] int? psicologaId,
+            [FromQuery] DateOnly? fecha,
+            [FromQuery] string? estado,
+            [FromQuery] int? pacienteId)
+        {
+            var result = await _citasService.GetAll(
+                psicologaId,
+                fecha,
+                estado,
+                pacienteId);
+
+            return Ok(result);
+        }
+
+        [HttpGet("/ObtenerCitaPorId")]
+        public async Task<IActionResult> GetById(
+            int id)
+        {
+            var result =
+                await _citasService.GetById(id);
+
+            return Ok(result);
+        }
+
+        [HttpPost("/CrearCita")]
+        public async Task<IActionResult> Create(
+            CreateCitaDto dto)
+        {
+            var result =
+                await _citasService.Create(dto);
+
+            return Ok(new { success = result });
+        }
+
+        [HttpPut("/ActualizarCita")]
+        public async Task<IActionResult> Update(
+            UpdateCitaDto dto)
+        {
+            var result =
+                await _citasService.Update(dto);
+
+            return Ok(new { success = result });
+        }
+
+        [HttpPatch("/ActualizarEstadoCita")]
+        public async Task<IActionResult> UpdateEstado(
+            UpdateEstadoCitaDto dto)
+        {
+            var result =
+                await _citasService.UpdateEstado(dto);
+
+            return Ok(new { success = result });
+        }
+
+        [HttpDelete("/EliminarCita")]
+        public async Task<IActionResult> Delete(
+            int id)
+        {
+            var result =
+                await _citasService.Delete(id);
+
+            return Ok(new { success = result });
+        }
+    }
+}

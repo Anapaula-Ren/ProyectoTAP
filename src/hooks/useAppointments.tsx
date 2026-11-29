@@ -53,9 +53,19 @@ export const useAppointments = () => {
       })
       
       const dataPaciente = await resPaciente.json()
-      
-      // Obtenemos el ID. (Si el backend falla, usamos el 1 por defecto para que no truene)
-      const pacienteId = dataPaciente.result?.id || dataPaciente.Result?.id || 1 
+
+// Buscamos el ID en las propiedades que devuelve .NET
+const pacienteId = dataPaciente.result?.id 
+             || dataPaciente.Result?.id 
+             || dataPaciente.paciente?.id 
+             || dataPaciente.result?.pacienteId;
+
+// Si no lo encuentra, detenemos todo y avisamos
+if (!pacienteId) {
+    alert("Error: No se pudo registrar al paciente. Contacta al administrador.");
+    console.error("Respuesta del backend:", dataPaciente);
+    return false;
+}
 
       // PASO 2: Crear la Cita
       // El backend pide la hora con segundos, así que la formateamos (ej. "09:00" -> "09:00:00")

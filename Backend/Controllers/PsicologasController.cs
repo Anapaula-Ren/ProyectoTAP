@@ -1,5 +1,6 @@
 using Backend.models.dtos.Psicologas;
 using Backend.services.Psicologas;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
@@ -49,5 +50,28 @@ namespace Backend.Controllers
 
             return Ok(result);
         }
+
+        [AllowAnonymous]
+        [EnableRateLimiting("WritePolicy")]
+        [HttpPost("/Login")]
+        public async Task<IActionResult> Login(
+            LoginRequestDto dto)
+        {
+            var result =
+                await _psicologaService.Login(dto);
+
+            if (!result.Success)
+            {
+                return Unauthorized(new
+                {
+                    success = false,
+                    message =
+                        "Credenciales inválidas."
+                });
+            }
+
+            return Ok(result);
+        }
+
     }
 }

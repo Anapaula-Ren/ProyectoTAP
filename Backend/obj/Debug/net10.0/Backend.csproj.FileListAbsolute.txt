@@ -47,3 +47,4 @@ C:\Users\derek\OneDrive\Escritorio\ISC\7moSemestre\Topicos\proyectoCitasPsicolog
 C:\Users\derek\OneDrive\Escritorio\ISC\7moSemestre\Topicos\proyectoCitasPsicologa\ProyectoFinal_AgendaParaCitas\Backend\bin\Debug\net10.0\System.CodeDom.dll
 C:\Users\derek\OneDrive\Escritorio\ISC\7moSemestre\Topicos\proyectoCitasPsicologa\ProyectoFinal_AgendaParaCitas\Backend\bin\Debug\net10.0\System.Management.dll
 C:\Users\derek\OneDrive\Escritorio\ISC\7moSemestre\Topicos\proyectoCitasPsicologa\ProyectoFinal_AgendaParaCitas\Backend\bin\Debug\net10.0\runtimes\win\lib\net7.0\System.Management.dll
+C:\Users\derek\OneDrive\Escritorio\ISC\7moSemestre\Topicos\proyectoCitasPsicologa\ProyectoFinal_AgendaParaCitas\Backend\bin\Debug\net10.0\BCrypt-Net-Next.dll

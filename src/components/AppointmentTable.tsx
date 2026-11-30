@@ -12,7 +12,9 @@ function AppointmentTable() {
       const success = await deleteCita(selectedCita.id_cita)
       if (success) {
         alert('Cita eliminada')
-        setSelectedCita(null) // Limpiar selección
+        setSelectedCita(null) 
+      } else {
+        alert('No se pudo eliminar la cita. Intenta de nuevo.')
       }
     }
   }
@@ -40,7 +42,9 @@ function AppointmentTable() {
                 <tr 
                   key={cita.id_cita} 
                   onClick={() => setSelectedCita(cita)}
-                  style={{ cursor: 'pointer', background: selectedCita?.id_cita === cita.id_cita ? '#e0f7fa' : 'transparent' }}
+                  // Usamos la clase de tu CSS para la fila seleccionada
+                  className={selectedCita?.id_cita === cita.id_cita ? 'selected-row' : ''}
+                  style={{ cursor: 'pointer' }}
                 >
                   <td>{cita.id_cita}</td>
                   <td>{cita.nombre_paciente}</td>
@@ -56,8 +60,13 @@ function AppointmentTable() {
       <div className="details-section" style={{ marginTop: '20px' }}>
         <h2>Detalles de la Cita</h2>
         <p><strong>Nombre:</strong> {selectedCita?.nombre_paciente || '---'}</p>
-        <p><strong>Edad/Categoría:</strong> {selectedCita ? `${selectedCita.edad} años - ${selectedCita.categoria}` : '---'}</p>
+        
+        {/* AQUÍ ESTÁ EL CAMBIO PRINCIPAL */}
+        <p><strong>Perfil / Motivo:</strong> {selectedCita?.categoria || '---'}</p>
+        
         <p><strong>Teléfono:</strong> {selectedCita?.numero_telefono || '---'}</p>
+        {/* Si tu tipo AppointmentType tiene email, descomenta esta línea: */}
+        {/* <p><strong>Correo:</strong> {selectedCita?.email || '---'}</p> */}
         
         <button 
           onClick={handleDelete} 

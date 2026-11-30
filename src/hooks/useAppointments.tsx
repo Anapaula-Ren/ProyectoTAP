@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import type { AppointmentType } from '../types/AppointmentType'
 import { API_URL, PSICOLOGA_ID } from '../config'
 
-// Forma de una cita tal como la devuelve el backend
 type CitaApi = {
   id: number
   pacienteId: number
@@ -29,13 +28,12 @@ export const useAppointments = () => {
 
       const data = await response.json()
 
-      // TRADUCCIÓN: Adaptamos la respuesta del Backend a lo que espera tu Tabla
       const citasTraducidas = data.map((cita: CitaApi) => ({
         id_cita: cita.id,
         nombre_paciente: cita.pacienteNombre || 'Paciente',
         numero_telefono: cita.pacienteTelefono || 'Sin teléfono',
         email: cita.pacienteEmail || 'Sin correo',
-        edad: 0, // El backend no guarda edad
+        edad: 0,
         categoria: cita.motivoConsulta || 'General',
         fecha_cita: cita.fechaCita,
         hora_cita: cita.horaInicio ? cita.horaInicio.substring(0, 5) : '00:00',
@@ -54,9 +52,6 @@ export const useAppointments = () => {
 
   const addCita = async (nuevaCita: Omit<AppointmentType, 'id_cita'>) => {
     try {
-      // ==========================================
-      // PASO 1: Obtener o crear al paciente
-      // ==========================================
       const bodyPaciente = {
         nombreCompleto: nuevaCita.nombre_paciente,
         telefono: nuevaCita.numero_telefono,
@@ -76,9 +71,7 @@ export const useAppointments = () => {
                     || dataPaciente.paciente?.id
                     || dataPaciente.result?.pacienteId;
 
-      // El backend no devuelve el ID del paciente (result viene en null).
-      // Lo buscamos en la lista por email Y teléfono (igual que el procedimiento
-      // obtener_o_crear), NO tomando el último de la lista.
+      // Si la respuesta no incluye el ID, se busca por email y teléfono.
       if (!pacienteId && (dataPaciente.success || dataPaciente.Success)) {
         const resLista = await fetch(`${API_URL}/ObtenerPacientes`)
         const lista = await resLista.json()
@@ -96,9 +89,6 @@ export const useAppointments = () => {
         return false;
       }
 
-      // ==========================================
-      // PASO 2: Calcular la hora de fin (+50 min)
-      // ==========================================
       const horaFormateada = nuevaCita.hora_cita.length === 5 ? `${nuevaCita.hora_cita}:00` : nuevaCita.hora_cita
 
       const fechaInicio = new Date(`${nuevaCita.fecha_cita}T${horaFormateada}`)
@@ -106,9 +96,6 @@ export const useAppointments = () => {
 
       const horaFinFormateada = fechaInicio.toTimeString().split(' ')[0]
 
-      // ==========================================
-      // PASO 3: Crear la Cita
-      // ==========================================
       const bodyCita = {
         psicologaId: PSICOLOGA_ID,
         pacienteId: pacienteId,
@@ -167,7 +154,6 @@ export const useAppointments = () => {
       })
       const data = await response.json()
 
-      // Acepta respuesta plana { success: true } o anidada { success: { success: true } }
       const ok = data.success === true || data.success?.success === true
       if (!ok) {
         alert(`⚠️ ${data.innerException ?? data.success?.innerException ?? 'No se pudo actualizar la cita.'}`)
@@ -195,7 +181,6 @@ export const useAppointments = () => {
       })
       const data = await response.json()
 
-      // Acepta respuesta plana { success: true } o anidada { success: { success: true } }
       const ok = data.success === true || data.success?.success === true
       if (!ok) {
         alert(`⚠️ ${data.innerException ?? data.success?.innerException ?? 'No se pudo cambiar el estado.'}`)
@@ -227,7 +212,6 @@ export const useAppointments = () => {
   }
 
   useEffect(() => {
-    // Carga inicial de datos desde la API
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchCitas()
   }, [])

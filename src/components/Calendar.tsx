@@ -14,7 +14,6 @@ type Props = {
 }
 
 function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
-  // Las citas canceladas liberan el horario
   const citasActivas = citas.filter(cita => cita.estado !== 'Cancelada')
 
   const handleSelect = (info: DateSelectArg) => {
@@ -22,7 +21,6 @@ function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
     const dateObj = new Date(info.startStr);
     const hora = String(dateObj.getHours()).padStart(2, '0') + ':' + String(dateObj.getMinutes()).padStart(2, '0');
 
-    // VALIDACIÓN 1: bloqueos de agenda (vacaciones, festivos, ausencias)
     const inicio = new Date(info.startStr)
     const fin = new Date(info.endStr)
     const bloqueada = bloqueos.some(b =>
@@ -33,7 +31,6 @@ function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
       return;
     }
 
-    // VALIDACIÓN 2: ya existe una cita en esa fecha y hora
     const yaOcupada = citasActivas.some(cita =>
       cita.fecha_cita === fecha && cita.hora_cita.substring(0, 5) === hora
     );
@@ -45,7 +42,6 @@ function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
     onDateSelect(fecha, hora);
   }
 
-  // Citas ocupadas (+50 min, igual que en el hook)
   const eventosOcupados = citasActivas.map(cita => {
     const fechaInicio = new Date(`${cita.fecha_cita}T${cita.hora_cita}:00`)
     fechaInicio.setMinutes(fechaInicio.getMinutes() + 50)
@@ -61,7 +57,6 @@ function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
     }
   })
 
-  // Bloqueos de agenda pintados de fondo en rojo suave
   const eventosBloqueos = bloqueos.map(b => ({
     title: b.motivo ?? 'No disponible',
     start: b.fechaInicio,
@@ -70,7 +65,6 @@ function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
     backgroundColor: '#ef9a9a'
   }))
 
-  // Horario de atención semanal (horarios_base). 0 = domingo, igual que FullCalendar
   const horasAtencion = horarios
     .filter(h => h.activo)
     .map(h => ({

@@ -39,6 +39,7 @@ builder.Services.AddScoped<IGoogleCalendarService,GoogleCalendarService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
 
 
 //Rate Limiter
@@ -119,6 +120,8 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+app.MapOpenApi();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -134,5 +137,4 @@ app.UseCors("AllowAll");
 app.UseAuthorization();
 app.UseRateLimiter();
 app.MapControllers();
-app.UseSwaggerUI();
 app.Run();

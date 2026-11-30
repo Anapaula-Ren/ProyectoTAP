@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "nPkS/dbqytI=",
+  "dgSpecHash": "Bv/VabgGNv4=",
   "success": true,
   "projectFilePath": "C:\\Users\\derek\\OneDrive\\Escritorio\\ISC\\7moSemestre\\Topicos\\proyectoCitasPsicologa\\ProyectoFinal_AgendaParaCitas\\Backend\\Backend.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\derek\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\dapper\\2.1.100\\dapper.2.1.100.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\google.apis\\1.78.0\\google.apis.1.78.0.nupkg.sha512",
     "C:\\Users\\derek\\.nuget\\packages\\google.apis.auth\\1.78.0\\google.apis.auth.1.78.0.nupkg.sha512",

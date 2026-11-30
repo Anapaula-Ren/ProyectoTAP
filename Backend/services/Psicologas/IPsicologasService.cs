@@ -13,5 +13,8 @@ namespace Backend.services.Psicologas
 
         Task<DapperResponse> Update(
             UpdatePsicologaDto dto);
+
+        Task<DapperResponse> Login(
+            LoginRequestDto dto);
     }
 }

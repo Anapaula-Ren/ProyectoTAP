@@ -27,27 +27,5 @@ namespace Backend.Controllers
 
             return Ok(result);
         }
-
-        [EnableRateLimiting("WritePolicy")]
-        [HttpPost("/CrearBloqueoAgenda")]
-        public async Task<IActionResult> Create(
-            CreateBloqueoAgendaDto dto)
-        {
-            var result =
-                await _bloqueosAgendaService.Create(dto);
-
-            return Ok(result);
-        }
-
-        [EnableRateLimiting("WritePolicy")]
-        [HttpDelete("/EliminarBloqueoAgenda")]
-        public async Task<IActionResult> Delete(
-            int id)
-        {
-            var result =
-                await _bloqueosAgendaService.Delete(id);
-
-            return Ok(result);
-        }
     }
 }

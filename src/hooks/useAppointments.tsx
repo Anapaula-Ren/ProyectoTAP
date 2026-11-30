@@ -2,6 +2,20 @@ import { useEffect, useState } from 'react'
 import type { AppointmentType } from '../types/AppointmentType'
 import { API_URL, PSICOLOGA_ID } from '../config'
 
+// Forma de una cita tal como la devuelve el backend
+type CitaApi = {
+  id: number
+  pacienteId: number
+  pacienteNombre: string | null
+  pacienteTelefono: string | null
+  pacienteEmail: string | null
+  motivoConsulta: string | null
+  fechaCita: string
+  horaInicio: string | null
+  estado: string
+  notasPsicologa: string | null
+}
+
 export const useAppointments = () => {
   const [citas, setCitas] = useState<AppointmentType[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -16,7 +30,7 @@ export const useAppointments = () => {
       const data = await response.json()
 
       // TRADUCCIÓN: Adaptamos la respuesta del Backend a lo que espera tu Tabla
-      const citasTraducidas = data.map((cita: any) => ({
+      const citasTraducidas = data.map((cita: CitaApi) => ({
         id_cita: cita.id,
         nombre_paciente: cita.pacienteNombre || 'Paciente',
         numero_telefono: cita.pacienteTelefono || 'Sin teléfono',
@@ -213,6 +227,8 @@ export const useAppointments = () => {
   }
 
   useEffect(() => {
+    // Carga inicial de datos desde la API
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchCitas()
   }, [])
 

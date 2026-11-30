@@ -2,6 +2,7 @@ import FullCalendar from '@fullcalendar/react'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
+import type { DateSelectArg } from '@fullcalendar/core'
 import type { AppointmentType } from '../types/AppointmentType'
 import type { HorarioBase, Bloqueo } from '../hooks/useDisponibilidad'
 
@@ -16,7 +17,7 @@ function Calendar({ onDateSelect, citas, horarios, bloqueos }: Props) {
   // Las citas canceladas liberan el horario
   const citasActivas = citas.filter(cita => cita.estado !== 'Cancelada')
 
-  const handleSelect = (info: any) => {
+  const handleSelect = (info: DateSelectArg) => {
     const fecha = info.startStr.split('T')[0];
     const dateObj = new Date(info.startStr);
     const hora = String(dateObj.getHours()).padStart(2, '0') + ':' + String(dateObj.getMinutes()).padStart(2, '0');

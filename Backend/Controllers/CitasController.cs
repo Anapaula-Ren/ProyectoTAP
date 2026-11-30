@@ -9,6 +9,17 @@ namespace Backend.Controllers
     [Route("api/[controller]")]
     public class CitasController : ControllerBase
     {
+        [HttpGet("/test-db")]
+        public async Task<IActionResult> TestDb(
+            [FromServices] IConfiguration config)
+        {
+            return Ok(new
+            {
+                ConnectionString =
+                    config.GetConnectionString("PostgreSQL")
+            });
+        }
+
         private readonly ICitasService _citasService;
 
         public CitasController(ICitasService citasService)

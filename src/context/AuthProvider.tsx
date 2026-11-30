@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { AuthContext } from './AuthContext'
+import { API_URL } from '../config'
 
 type Props = { children: ReactNode }
 
@@ -8,32 +9,25 @@ const AuthProvider = ({ children }: Props) => {
         return sessionStorage.getItem('psico_auth') === 'true'
     })
 
-    const login = async (email: string, password: string) => {
-        try {
-            // 1. Hacemos la petición GET al endpoint de tu compañero
-            // OJO: Asegúrate de que el puerto sea el correcto (5199 según lo que vimos)
-            const response = await fetch(`http://localhost:5199/ObtenerLogin?email=${encodeURIComponent(email)}`)
-            
-            if (!response.ok) {
-                return false // Si el servidor falla o el correo no existe
-            }
+  
 
-            const data = await response.json()
+const login = async (email: string, password: string) => {
+    try {
+        const response = await fetch(`${API_URL}/Login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+        })
+        if (!response.ok) return false
 
-            // 2. Validamos la contraseña
-            // Tu compañero devuelve el objeto con la propiedad "passwordHash"
-            if (data && data.passwordHash === password) {
-                setIsAuthenticated(true)
-                sessionStorage.setItem('psico_auth', 'true')
-                return true
-            }
-            
-            return false // La contraseña no coincide
-        } catch (error) {
-            console.error("Error de conexión con el servidor:", error)
-            return false
-        }
+        setIsAuthenticated(true)
+        sessionStorage.setItem('psico_auth', 'true')
+        return true
+    } catch (error) {
+        console.error('Error de conexión con el servidor:', error)
+        return false
     }
+}
 
     const logout = () => {
         setIsAuthenticated(false)

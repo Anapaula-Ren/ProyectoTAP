@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { AppointmentType } from '../types/AppointmentType'
+import { API_URL } from '../config'
 
 export const useAppointments = () => {
   const [citas, setCitas] = useState<AppointmentType[]>([])
@@ -7,7 +8,7 @@ export const useAppointments = () => {
   const [error, setError] = useState<string | null>(null)
 
   // Asegúrate de que este sea el puerto correcto de tu Backend
-  const API_URL = 'http://localhost:5199'
+  
 
   const fetchCitas = async () => {
     setIsLoading(true)
@@ -64,14 +65,16 @@ export const useAppointments = () => {
       // SI EL BACKEND NO DEVUELVE EL ID (porque el result viene en null)
       // Hacemos una trampa: consultamos la lista de pacientes y tomamos el último
       if (!pacienteId && (dataPaciente.success || dataPaciente.Success)) {
-          const resLista = await fetch(`${API_URL}/ObtenerPacientes`)
-          const lista = await resLista.json()
-          
-          if (lista && lista.length > 0) {
-              // Como se acaba de crear, el último de la lista es el nuestro
-              pacienteId = lista[lista.length - 1].id 
-          }
-      }
+    const resLista = await fetch(`${API_URL}/ObtenerPacientes`)
+    const lista = await resLista.json()
+
+    const encontrado = lista.find(
+      (p: { id: number; email: string; telefono: string }) =>
+        p.email.trim().toLowerCase() === nuevaCita.email.trim().toLowerCase() &&
+        p.telefono.trim() === nuevaCita.numero_telefono.trim()
+    )
+    pacienteId = encontrado?.id
+}
 
       // Si de plano no encontramos nada, cancelamos la cita
       if (!pacienteId) {

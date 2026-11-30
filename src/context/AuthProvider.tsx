@@ -9,25 +9,25 @@ const AuthProvider = ({ children }: Props) => {
         return sessionStorage.getItem('psico_auth') === 'true'
     })
 
-  
+    // La validación de la contraseña (BCrypt) se hace en el backend: POST /Login
+    const login = async (email: string, password: string) => {
+        try {
+            const response = await fetch(`${API_URL}/Login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password }),
+            })
 
-const login = async (email: string, password: string) => {
-    try {
-        const response = await fetch(`${API_URL}/Login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password }),
-        })
-        if (!response.ok) return false
+            if (!response.ok) return false // 401 u otro error
 
-        setIsAuthenticated(true)
-        sessionStorage.setItem('psico_auth', 'true')
-        return true
-    } catch (error) {
-        console.error('Error de conexión con el servidor:', error)
-        return false
+            setIsAuthenticated(true)
+            sessionStorage.setItem('psico_auth', 'true')
+            return true
+        } catch (error) {
+            console.error("Error de conexión con el servidor:", error)
+            return false
+        }
     }
-}
 
     const logout = () => {
         setIsAuthenticated(false)

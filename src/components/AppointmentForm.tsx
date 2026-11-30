@@ -19,7 +19,11 @@ function AppointmentForm({ fechaCita, horaCita }: Props) {
   })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
+    const value = e.target.name === 'numeroTelefono'
+      ? e.target.value.replace(/\D/g, '')
+      : e.target.value
+
+    setFormData({ ...formData, [e.target.name]: value })
   }
 
   // 2. EL HANDLE SUBMIT: Aquí va tu bloque de código exacto
@@ -72,7 +76,15 @@ function AppointmentForm({ fechaCita, horaCita }: Props) {
         
         <div className="form-group">
           <label>Número de teléfono</label>
-          <input type="tel" name="numeroTelefono" value={formData.numeroTelefono} onChange={handleChange} required />
+          <input
+            type="tel"
+            name="numeroTelefono"
+            value={formData.numeroTelefono}
+            onChange={handleChange}
+            inputMode="numeric"
+            pattern="[0-9]*"
+            required
+          />
         </div>
 
         {/* NUEVO CAMPO DE CORREO */}

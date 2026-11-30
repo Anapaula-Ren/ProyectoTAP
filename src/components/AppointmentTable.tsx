@@ -3,7 +3,7 @@ import { AppointmentContext } from '../context/AppointmentContext'
 import type { AppointmentType } from '../types/AppointmentType'
 
 function AppointmentTable() {
-  const { citas, isLoading, deleteCita, updateCita } = useContext(AppointmentContext)
+  const { citas, isLoading, deleteCita, updateCita, updateEstado } = useContext(AppointmentContext)
   const [selectedCita, setSelectedCita] = useState<AppointmentType | null>(null)
   const [isEditing, setIsEditing] = useState(false)
   const [editData, setEditData] = useState({ fecha_cita: '', hora_cita: '', categoria: '' })
@@ -34,6 +34,14 @@ function AppointmentTable() {
     }
   }
 
+  const handleEstado = async (estado: string) => {
+    if (!selectedCita) return
+    const success = await updateEstado(selectedCita, estado)
+    if (success) {
+      setSelectedCita({ ...selectedCita, estado })
+    }
+  }
+
   const handleDelete = async () => {
     if (!selectedCita) return
     if (window.confirm('¿Estás seguro de que quieres eliminar esta cita?')) {
@@ -61,11 +69,12 @@ function AppointmentTable() {
               <th>Paciente</th>
               <th>Fecha</th>
               <th>Hora</th>
+              <th>Estado</th>
             </tr>
           </thead>
           <tbody>
             {citas.length === 0 ? (
-              <tr><td colSpan={4}>No hay citas agendadas.</td></tr>
+              <tr><td colSpan={5}>No hay citas agendadas.</td></tr>
             ) : (
               citas.map(cita => (
                 <tr
@@ -78,6 +87,7 @@ function AppointmentTable() {
                   <td>{cita.nombre_paciente}</td>
                   <td>{cita.fecha_cita}</td>
                   <td>{cita.hora_cita.substring(0, 5)}</td>
+                  <td>{cita.estado}</td>
                 </tr>
               ))
             )}
@@ -122,6 +132,19 @@ function AppointmentTable() {
         ) : (
           <>
             <p><strong>Perfil / Motivo:</strong> {selectedCita?.categoria || '---'}</p>
+            <div className="form-group">
+              <label>Estado</label>
+              <select
+                value={selectedCita?.estado ?? ''}
+                disabled={!selectedCita}
+                onChange={e => handleEstado(e.target.value)}
+              >
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Completada">Completada</option>
+                <option value="Cancelada">Cancelada</option>
+              </select>
+            </div>
             <button onClick={startEdit} disabled={!selectedCita} className="btn-agendar">
               EDITAR CITA
             </button>

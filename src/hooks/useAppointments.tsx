@@ -168,6 +168,34 @@ export const useAppointments = () => {
     }
   }
 
+  const updateEstado = async (cita: AppointmentType, estado: string): Promise<boolean> => {
+    try {
+      const response = await fetch(`${API_URL}/ActualizarEstadoCita`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: cita.id_cita,
+          estado,
+          notasPsicologa: cita.notas ?? ''
+        })
+      })
+      const data = await response.json()
+
+      // Acepta respuesta plana { success: true } o anidada { success: { success: true } }
+      const ok = data.success === true || data.success?.success === true
+      if (!ok) {
+        alert(`⚠️ ${data.innerException ?? data.success?.innerException ?? 'No se pudo cambiar el estado.'}`)
+        return false
+      }
+
+      await fetchCitas()
+      return true
+    } catch (error) {
+      console.error(error)
+      return false
+    }
+  }
+
   const deleteCita = async (id: number) => {
     try {
       const response = await fetch(`${API_URL}/EliminarCita?id=${id}`, { method: 'DELETE' })
@@ -188,5 +216,5 @@ export const useAppointments = () => {
     void fetchCitas()
   }, [])
 
-  return { citas, isLoading, error, addCita, deleteCita, updateCita }
+  return { citas, isLoading, error, addCita, deleteCita, updateCita, updateEstado }
 }

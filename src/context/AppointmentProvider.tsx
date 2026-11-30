@@ -6,10 +6,10 @@ import { AppointmentContext } from './AppointmentContext'
 type Props = { children: ReactNode }
 
 const AppointmentProvider = ({ children }: Props) => {
-    const { citas, isLoading, error, addCita, deleteCita, updateCita } = useAppointments()
+    const { citas, isLoading, error, addCita, deleteCita, updateCita, updateEstado } = useAppointments()
 
     return (
-        <AppointmentContext.Provider value={{ citas, isLoading, error, addCita, deleteCita, updateCita }}>
+        <AppointmentContext.Provider value={{ citas, isLoading, error, addCita, deleteCita, updateCita, updateEstado }}>
             {children}
         </AppointmentContext.Provider>
     )

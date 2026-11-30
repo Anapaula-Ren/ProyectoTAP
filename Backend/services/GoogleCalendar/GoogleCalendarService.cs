@@ -1,3 +1,4 @@
+using System.Text;
 using Backend.models.dtos;
 using Backend.models.dtos.Citas;
 using Google.Apis.Auth.OAuth2;
@@ -19,12 +20,12 @@ namespace Backend.services.GoogleCalendar
 
         public async Task<string?> CrearEvento(GoogleCalendarEventDto cita)
         {
-            var credential =
-                GoogleCredential
-                .FromFile(
-                    _configuration["GoogleCalendar:CredentialsPath"])
-                .CreateScoped(
-                    CalendarService.Scope.Calendar);
+            var credentialsJson = _configuration["GOOGLE_CREDENTIALS_JSON"];
+
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(credentialsJson));
+
+            GoogleCredential credential = GoogleCredential.FromStream(stream)
+                .CreateScoped(CalendarService.Scope.Calendar);
 
             var service =
                 new CalendarService(

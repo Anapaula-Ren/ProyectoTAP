@@ -8,6 +8,7 @@ type AppointmentContextValue = {
     error: string | null;
     addCita: (cita: Omit<AppointmentType, 'id_cita'>) => Promise<boolean>;
     deleteCita: (id: number) => Promise<boolean>;
+    updateCita: (cita: AppointmentType) => Promise<boolean>;
 }
 
 export const AppointmentContext = createContext<AppointmentContextValue>({
@@ -15,5 +16,6 @@ export const AppointmentContext = createContext<AppointmentContextValue>({
     isLoading: false,
     error: null,
     addCita: async () => false,
-    deleteCita: async () => false
+    deleteCita: async () => false,
+    updateCita: async () => false
 });
